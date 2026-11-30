@@ -330,6 +330,19 @@ main.legal {
 
 @media (max-width: 640px) {
   main.legal { padding: 40px 20px 64px; }
+
+  /* Cjenik na mobitelu: sva tri stupca stanu u širinu ekrana, bez skrolanja udesno.
+     min-width se ukida, razmaci se smanjuju, a oznaka "Nedostupno" ide u novi red. */
+  .priceTable { min-width: 0; }
+  .priceTable th, .priceTable td { padding: 12px 8px; }
+  .priceTable th:first-child, .priceTable td:first-child { padding-left: 12px; }
+  .priceTable th:last-child, .priceTable td:last-child { padding-right: 12px; }
+  .priceTable th:nth-child(1), .priceTable td:nth-child(1) { width: 44%; }
+  .priceTable th:nth-child(2), .priceTable td:nth-child(2) { width: 28%; }
+  .priceTable th:nth-child(3), .priceTable td:nth-child(3) { width: 28%; }
+  .priceTable thead th { font-size: 10px; letter-spacing: .06em; line-height: 1.4; vertical-align: bottom; }
+  .priceTable td:nth-child(3) { font-size: 15px; }
+  .priceTable .unavailableTag { display: block; margin: 2px 0 0; }
   .infoRow { flex-direction: column; gap: 4px; }
   .infoLabel { flex: none; }
   .legalHeader .brandName { display: none; }
