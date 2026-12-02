@@ -55,6 +55,7 @@ const catalog = [
     img: '/images/proizvodi/pecenica.webp',
     desc: 'Dimljena svinjska pečenica — nježnog mesa i lagane, ugodne arome. Jedna od omiljenih slavonskih delicija.',
     priceIds: ['pecenica'],
+    newSeason: true,
   },
   {
     name: 'Đakovački Buncek',

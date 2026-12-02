@@ -37,6 +37,12 @@ jobs:
       - name: Install
         run: npm ci
 
+      # Svaki deploy iznova generira cjenik (CSV, sliku, products-source.json) iz trenutnog
+      # src/data/products.json — promjena dostupnosti ili cijene odmah je i na cjeniku,
+      # ne tek sutradan nakon jutarnjeg crona.
+      - name: Generate price list
+        run: npm run generate:prices
+
       - name: Build
         run: npm run build
         env:
