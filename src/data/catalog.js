@@ -7,7 +7,7 @@
 // priceIds: id-jevi iz products.json koje kartica pokriva. Kartica je dostupna ako je
 // dostupan barem jedan od njih (npr. "Kobasica" pokriva tri vrste kobasica iz cjenika).
 // newSeason: prikazuje oznaku "Nova sezona" na dostupnom proizvodu (marketinška oznaka).
-// alwaysInStock: glavni proizvod — oznaka "Uvijek na stanju" (samo dok je dostupan u products.json).
+// alwaysInStock: glavni proizvod — oznaka "Dostupan cijele godine" (samo dok je dostupan u products.json).
 // note: dodatna rečenica ispod oznake "Ponovno dostupno" — tekst ili funkcija
 //   (isAvailable) => tekst, ako bilješka ovisi o dostupnosti nekog proizvoda iz products.json.
 import priceList from './products.json'

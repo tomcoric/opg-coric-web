@@ -68,7 +68,7 @@ export default function Products() {
                 }
                 {p.soldOut && <span className={styles.soldOutTag}>Nova sezona uskoro</span>}
                 {p.newSeason && <span className={styles.newSeasonTag}>Nova sezona</span>}
-                {p.alwaysInStock && <span className={styles.newSeasonTag}><span aria-hidden="true">★ </span>Uvijek na stanju</span>}
+                {p.alwaysInStock && <span className={styles.newSeasonTag}><span aria-hidden="true">★ </span>Dostupan cijele godine</span>}
                 <div className={styles.overlay}>
                   <p className={styles.desc}>{p.desc}</p>
                 </div>
