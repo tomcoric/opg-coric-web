@@ -206,9 +206,10 @@
   .logo { width: min(492px, 60vw); max-height: 200px; }
   .title { white-space: normal; font-size: clamp(1.15rem, 5.2vw, 1.5rem); }
   .brandLine { font-size: clamp(0.58rem, 3vw, 0.72rem); letter-spacing: .14em; padding: 0 12px; }
-  .actions { gap: 12px; }
+  /* Na mobitelu gumbi jedan ispod drugog, iste širine */
+  .actions { flex-direction: column; align-items: stretch; gap: 12px; width: min(100%, 280px); margin-left: auto; margin-right: auto; }
   .ctaPrimary,
-  .ctaSecondary { padding: 17px 28px; font-size: 14px; }
+  .ctaSecondary { padding: 15px 24px; font-size: 14px; text-align: center; }
   .trust { display: flex; }
   .trustItem { font-size: 13px; gap: 8px; letter-spacing: .12em; }
   .trustItem svg { width: 13px; height: 13px; }
