@@ -79,3 +79,22 @@ jobs:
             cjenici/latest.csv
             cjenici/latest.json
             cjenici/cjenik-*.csv
+
+      # Gornji deploy preskače CSV-ove (da ostala arhiva na serveru ostane netaknuta), pa
+      # se ovdje zasebno šalju samo upravo generirani današnji cjenik, latest.csv i
+      # latest.json — tablica na /cjenik.html tako odmah prati products.json.
+      - name: Upload today's price list (CSV)
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          SERVER_DIR: ${{ steps.normalize.outputs.dir }}
+        run: |
+          DATED=$(node -p "require('./dist/cjenici/latest.json').file")
+          BASE="ftp://${FTP_SERVER}/${SERVER_DIR#./}cjenici/"
+          for f in "$DATED" latest.csv latest.json; do
+            curl --fail --silent --show-error --ssl-reqd \
+              --user "${FTP_USERNAME}:${FTP_PASSWORD}" \
+              -T "dist/cjenici/$f" "$BASE"
+            echo "Poslano: cjenici/$f"
+          done
