@@ -83,9 +83,11 @@ jobs:
       # Gornji deploy preskače CSV-ove (da ostala arhiva na serveru ostane netaknuta), pa
       # se ovdje zasebno šalju samo upravo generirani današnji cjenik, latest.csv i
       # latest.json — tablica na /cjenik.html tako odmah prati products.json.
+      # Spaja se na ime hosting servera (cp079.mydataknox.com, isti IP kao kulin-coric.hr)
+      # jer FTPS certifikat glasi na to ime — tako curl punopravno provjerava certifikat.
       - name: Upload today's price list (CSV)
         env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_SERVER: cp079.mydataknox.com
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           SERVER_DIR: ${{ steps.normalize.outputs.dir }}
