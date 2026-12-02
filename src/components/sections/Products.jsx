@@ -85,7 +85,7 @@ export default function Products() {
               )}
               {p.alwaysInStock && (
                 <p className={styles.soldOutNote}>
-                  <strong>Naš glavni proizvod</strong> — dostupan tijekom cijele godine.
+                  <strong>Simbol naše tradicije</strong> — dostupan tijekom cijele godine.
                 </p>
               )}
               {p.newSeason && (
