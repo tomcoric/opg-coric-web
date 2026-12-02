@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T04:22:16+01:00",
+  "generatedAt": "2026-12-02T11:15:44+01:00",
   "products": [
     {
       "id": "kulin",
@@ -109,7 +109,7 @@
       "anchorPrice": 25,
       "anchorPriceDate": "2025-05-02",
       "barcode": "",
-      "available": false,
+      "available": true,
       "specialSale": false,
       "specialSaleName": ""
     },
