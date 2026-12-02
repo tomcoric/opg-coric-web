@@ -7,6 +7,7 @@
 // priceIds: id-jevi iz products.json koje kartica pokriva. Kartica je dostupna ako je
 // dostupan barem jedan od njih (npr. "Kobasica" pokriva tri vrste kobasica iz cjenika).
 // newSeason: prikazuje oznaku "Nova sezona" na dostupnom proizvodu (marketinška oznaka).
+// alwaysInStock: glavni proizvod — oznaka "Uvijek na stanju" (samo dok je dostupan u products.json).
 // note: dodatna rečenica ispod oznake "Ponovno dostupno" — tekst ili funkcija
 //   (isAvailable) => tekst, ako bilješka ovisi o dostupnosti nekog proizvoda iz products.json.
 import priceList from './products.json'
@@ -19,6 +20,7 @@ const catalog = [
     img: '/images/proizvodi/kulin_1.webp',
     desc: 'Kralj slavonskog stola, poznat i kao kulen. Od birane svinjetine i leđne slanine, uz dodatak paprike, češnjaka i soli, nastaje delicija koja se polako dimi na bukovu drvu i dozrijeva najmanje 5 do 6 mjeseci. Punog okusa, plemenite arome i autentičnog slavonskog karaktera.',
     priceIds: ['kulin'],
+    alwaysInStock: true,
   },
   {
     name: 'Đakovačka Kulinova Seka',

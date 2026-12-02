@@ -9,6 +9,8 @@ const products = siteProducts.map(p => ({
   ...p,
   soldOut: !p.available,
   newSeason: p.available && p.newSeason,
+  // Oznaka se skriva sama ako proizvod ikad bude nedostupan — stranica ne obećava ono čega nema.
+  alwaysInStock: p.available && p.alwaysInStock,
 }))
 
 export default function Products() {
@@ -66,6 +68,7 @@ export default function Products() {
                 }
                 {p.soldOut && <span className={styles.soldOutTag}>Nova sezona uskoro</span>}
                 {p.newSeason && <span className={styles.newSeasonTag}>Nova sezona</span>}
+                {p.alwaysInStock && <span className={styles.newSeasonTag}><span aria-hidden="true">★ </span>Uvijek na stanju</span>}
                 <div className={styles.overlay}>
                   <p className={styles.desc}>{p.desc}</p>
                 </div>
@@ -78,6 +81,11 @@ export default function Products() {
               {p.soldOut && (
                 <p className={styles.soldOutNote}>
                   <strong>Nova sezona uskoro.</strong> Trenutna zaliha je rasprodana, novi proizvodi iz ovogodišnje proizvodnje uskoro će biti dostupni.
+                </p>
+              )}
+              {p.alwaysInStock && (
+                <p className={styles.soldOutNote}>
+                  <strong>Naš glavni proizvod</strong> — dostupan tijekom cijele godine.
                 </p>
               )}
               {p.newSeason && (
