@@ -14,3 +14,12 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [END,NE,R=301]
 # Force www
 RewriteCond %{HTTP_HOST} ^kulin-coric\.hr$ [NC]
 RewriteRule ^ https://www.kulin-coric.hr%{REQUEST_URI} [END,NE,R=301]
+
+# HTML stranice preglednik uvijek provjerava na serveru (no-cache = smije čuvati, ali mora
+# provjeriti je li se promijenila). Tako odmah vidi nove verzije CSS/JS linkova (?v=hash).
+# CSS, JS i slike ostaju dugo u cacheu — njihove adrese se mijenjaju s promjenom sadržaja.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

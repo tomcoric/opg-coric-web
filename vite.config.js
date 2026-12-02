@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { sitemapPlugin } from './scripts/sitemap.js'
+import { cacheBustPlugin } from './scripts/cache-bust.js'
 import { faqJsonLd } from './src/data/faq.js'
 
 // Umeće FAQPage JSON-LD (iz src/data/faq.js) na mjesto <!--FAQ_JSON_LD--> u index.html.
@@ -20,7 +21,7 @@ function faqSchemaPlugin() {
 }
 
 export default defineConfig({
-  plugins: [react(), sitemapPlugin(), faqSchemaPlugin()],
+  plugins: [react(), sitemapPlugin(), faqSchemaPlugin(), cacheBustPlugin()],
   server: {
     host: true,
     port: 5173,
